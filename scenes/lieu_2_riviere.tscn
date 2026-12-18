@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/objet_cache.tscn" id="6"]
+
+[node name="LieuRiviere" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "foret"
+titre = "Foret des Murmures"
+couleur_fond = Color(0.839, 0.918, 0.949, 1)
+dialogue_arrivee = "foret_arrivee"
+minijeu_scene = "res://scenes/minijeux/minijeu_match3.tscn"
+minijeu_nom = "combat_foret"
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(640, 540)
+
+[node name="Retour" parent="." instance=ExtResource("4")]
+position = Vector2(640, 664)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisRiviere"
+libelle = "Retour à la carte"
+taille = Vector2(260, 90)
+
+[node name="Gardien" parent="." instance=ExtResource("3")]
+position = Vector2(380, 300)
+nom_affiche = "Gardien corrompu"
+dialogue_id = "gardien"
+dialogue_apres = "gardien_apres"
+drapeau_apres = "combat_reussi"
+couleur = Color(0.180, 0.525, 0.671, 1)
+
+[node name="Borne" parent="." instance=ExtResource("5")]
+position = Vector2(920, 300)
+libelle = "Combat"
+
+[node name="CacheF1" parent="." instance=ExtResource("6")]
+position = Vector2(140, 180)
+lieu = "foret"
+identifiant = "f1"
+nom_objet = "Feuille numerique"
+pieces = 6
+
+[node name="CacheF2" parent="." instance=ExtResource("6")]
+position = Vector2(1140, 180)
+lieu = "foret"
+identifiant = "f2"
+nom_objet = "Cristal corrompu"
+pieces = 10
+
+[node name="CacheF3" parent="." instance=ExtResource("6")]
+position = Vector2(780, 440)
+lieu = "foret"
+identifiant = "f3"
+nom_objet = "Indice du gardien"
+pieces = 5
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(640, 540)

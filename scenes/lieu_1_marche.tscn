@@ -1,0 +1,81 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/objet_cache.tscn" id="6"]
+
+[node name="LieuMarche" type="Node2D"]
+script = ExtResource("1")
+nom_lieu = "asteria"
+titre = "Asteria - cite des aventuriers"
+couleur_fond = Color(0.961, 0.902, 0.784, 1)
+dialogue_arrivee = "asteria_intro"
+minijeu_scene = "res://scenes/minijeux/minijeu_runeforging.tscn"
+minijeu_nom = "runeforging"
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(640, 540)
+
+[node name="Retour" parent="." instance=ExtResource("4")]
+position = Vector2(640, 664)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisMarche"
+libelle = "Retour à la carte"
+taille = Vector2(260, 90)
+
+[node name="Receptionniste" parent="." instance=ExtResource("3")]
+position = Vector2(380, 300)
+nom_affiche = "Receptionniste"
+dialogue_id = "receptionniste"
+couleur = Color(0.894, 0.341, 0.180, 1)
+
+[node name="Runeforger" parent="." instance=ExtResource("3")]
+position = Vector2(920, 300)
+nom_affiche = "Runeforger"
+dialogue_id = "runeforger"
+dialogue_apres = "runeforger_apres"
+drapeau_apres = "runeforging_reussi"
+couleur = Color(0.478, 0.306, 0.671, 1)
+
+[node name="JoueurMysterieux" parent="." instance=ExtResource("3")]
+position = Vector2(640, 220)
+nom_affiche = "Joueur mysterieux"
+dialogue_id = "joueur_mysterieux"
+couleur = Color(0.180, 0.525, 0.671, 1)
+
+[node name="Marchand" parent="." instance=ExtResource("3")]
+position = Vector2(180, 430)
+nom_affiche = "Marchand"
+ouvre_boutique = true
+couleur = Color(0.894, 0.341, 0.180, 1)
+
+[node name="Borne" parent="." instance=ExtResource("5")]
+position = Vector2(920, 300)
+libelle = "Atelier"
+
+[node name="CacheA1" parent="." instance=ExtResource("6")]
+position = Vector2(100, 140)
+lieu = "asteria"
+identifiant = "a1"
+nom_objet = "Rune effacee"
+pieces = 5
+
+[node name="CacheA2" parent="." instance=ExtResource("6")]
+position = Vector2(1180, 430)
+lieu = "asteria"
+identifiant = "a2"
+nom_objet = "Fragment de carte"
+pieces = 8
+
+[node name="CacheA3" parent="." instance=ExtResource("6")]
+position = Vector2(520, 430)
+lieu = "asteria"
+identifiant = "a3"
+nom_objet = "Piece ancienne"
+pieces = 12
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(640, 540)

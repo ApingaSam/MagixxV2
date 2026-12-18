@@ -1,0 +1,130 @@
+{
+  "asteria_intro": {
+    "nom": "Entite du Nexus",
+    "lignes": [
+      "Bienvenue à Asteria. Ce monde est instable.",
+      "Tu dois retrouver l'artefact du Nexus pour revenir chez toi.",
+      "La guilde peut te guider. Commence auprès de la receptionniste."
+    ],
+    "pose_drapeau": "vu_asteria"
+  },
+  "carte_intro": {
+    "nom": "Narrateur",
+    "lignes": [
+      "Asteria est la première étape de ton aventure.",
+      "Deplace-toi avec les fleches ou ZQSD. Appuie sur E pour interagir."
+    ]
+  },
+  "receptionniste": {
+    "nom": "Receptionniste",
+    "lignes": [
+      "Bienvenue à la guilde des aventuriers.",
+      "Le Runeforger peut fabriquer un baton magique.",
+      "Veux-tu aider la guilde ?"
+    ],
+    "choix": [
+      {"text": "Bien sûr, je veux aider.", "set_flag": "aide_runeforger", "set_choice": "engagement", "value": "courageux", "next": "receptionniste_reponse"},
+      {"text": "Je préfère obtenir plus d'informations.", "set_flag": "information_gardien", "set_choice": "engagement", "value": "prudent", "next": "receptionniste_reponse"}
+    ]
+  },
+  "receptionniste_reponse": {
+    "nom": "Receptionniste",
+    "lignes": [
+      "Rends-toi à l'atelier. Le Runeforger sait comment activer les runes.",
+      "Une fois le baton obtenu, le passage vers la foret s'ouvrira."
+    ],
+    "pose_drapeau": "mission_demandee"
+  },
+  "runeforger": {
+    "nom": "Maitre Runeforger",
+    "lignes": [
+      "Ces quatre runes gardent leur ancien accord.",
+      "Mémorise leurs couleurs puis reproduis la séquence."
+    ]
+  },
+  "runeforger_apres": {
+    "nom": "Maitre Runeforger",
+    "lignes": [
+      "Le baton est maintenant stable.",
+      "Le gardien de la foret ne pourra plus se cacher."
+    ],
+    "pose_drapeau": "baton_obtenu",
+    "donne_objet": "Baton magique"
+  },
+  "joueur_mysterieux": {
+    "nom": "Joueur mysterieux",
+    "lignes": [
+      "Tu as remarqué les glitchs ? Ils ne viennent pas du monde.",
+      "Ils viennent du code qui nous maintient ici.",
+      "Le gardien a peut-être aperçu ton artefact."
+    ],
+    "choix": [
+      {"text": "Je vais affronter le gardien.", "set_flag": "mefiance_envers_joueur", "set_choice": "gardien", "value": "affronte", "next": "joueur_mysterieux_reponse"},
+      {"text": "Pourquoi devrais-je te croire ?", "set_flag": "indice_gardien_obtenu", "set_choice": "gardien", "value": "prudent", "next": "joueur_mysterieux_reponse"}
+    ]
+  },
+  "joueur_mysterieux_reponse": {
+    "nom": "Joueur mysterieux",
+    "lignes": [
+      "Garde ton baton près de toi. Les anomalies connaissent ton pouvoir."
+    ]
+  },
+  "foret_arrivee": {
+    "nom": "Narrateur",
+    "lignes": [
+      "Les arbres murmurent hors de rythme.",
+      "Le gardien corrompu bloque la route du sanctuaire."
+    ]
+  },
+  "gardien": {
+    "nom": "Gardien corrompu",
+    "lignes": [
+      "Alignes les cristaux pour briser la corruption.",
+      "Mais n'oublie pas : je peux attaquer à chaque tour."
+    ]
+  },
+  "gardien_apres": {
+    "nom": "Gardien corrompu",
+    "lignes": [
+      "Le Nexus t'appartient désormais.",
+      "Ce combat a rétabli une partie du code."
+    ],
+    "pose_drapeau": "combat_reussi"
+  },
+  "nexus_arrivee": {
+    "nom": "Narrateur",
+    "lignes": [
+      "Les ruines du Nexus vibrent autour de l'artefact.",
+      "Tu touches au bout de ton chemin."
+    ]
+  },
+  "artefact": {
+    "nom": "Artefact du Nexus",
+    "lignes": [
+      "L'artefact pulse comme un point d'exécution instable.",
+      "Veux-tu rompre la boucle et retourner au monde réel ?"
+    ],
+    "choix": [
+      {"text": "Utiliser l'artefact.", "set_flag": "quete_terminee", "set_choice": "fin", "value": "retour", "next": "fin_jeu"},
+      {"text": "Observer encore une fois.", "set_choice": "fin", "value": "explore", "next": "artefact_attente"}
+    ]
+  },
+  "artefact_attente": {
+    "nom": "Artefact du Nexus",
+    "lignes": [
+      "Les inscriptions indiquent que tu peux terminer la quête quand tu le souhaites."
+    ]
+  },
+  "fin_jeu": {
+    "nom": "Entite du Nexus",
+    "lignes": [
+      "Bravo, tu as rétabli l'équilibre d'Asteria.",
+      "Le Nexus s'ouvre, et le monde réel reprend ses couleurs.",
+      "FIN DU PROTOTYPE"
+    ],
+    "pose_drapeau": "fin_jeu"
+  },
+  "marche_arrivee": {"nom": "Narrateur", "lignes": ["Tu es arrivé à Asteria."]},
+  "riviere_arrivee": {"nom": "Narrateur", "lignes": ["Tu es arrivé dans la forêt des Murmures."]},
+  "colline_arrivee": {"nom": "Narrateur", "lignes": ["Tu es arrivé au sanctuaire du Nexus."]}
+}
