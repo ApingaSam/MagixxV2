@@ -117,9 +117,9 @@ Progression :
 
 Fonctionnalités intégrées :
 - Déplacement sur grille avec collisions.
-- Carte d'Asteria exploitable sur une grille 80 x 60 cases de 32 px.
-- Caméra centrée sur le joueur avec limites correspondant aux 2560 x 1920 px d'Asteria.
-- Place centrale, guilde, atelier, commerces, quartiers résidentiels et sortie sud.
+- Asteria, la guilde, l'atelier, la forêt et le Nexus sont des lieux distincts en plein écran 1280 x 720.
+- Grayboxing avec bâtiments, routes et obstacles clairement visibles.
+- Aucun bloc de collision invisible.
 - Trois lieux et progression verrouillée.
 - Dialogues avec choix narratifs.
 - Cycle jour/nuit.

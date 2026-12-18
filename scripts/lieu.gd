@@ -101,34 +101,7 @@ func _creer_murs() -> void:
 
 
 func _creer_obstacles() -> void:
-	var obstacles: Array[Dictionary] = []
-	match nom_lieu:
-		"asteria":
-			obstacles = [
-				{"pos": Vector2(300, 180), "size": Vector2(180, 120)},
-				{"pos": Vector2(980, 180), "size": Vector2(220, 120)},
-			]
-		"foret":
-			obstacles = [
-				{"pos": Vector2(300, 170), "size": Vector2(260, 100)},
-				{"pos": Vector2(900, 400), "size": Vector2(180, 160)},
-				{"pos": Vector2(620, 290), "size": Vector2(100, 100)},
-			]
-		"nexus":
-			obstacles = [
-				{"pos": Vector2(260, 300), "size": Vector2(100, 220)},
-				{"pos": Vector2(1020, 300), "size": Vector2(100, 220)},
-				{"pos": Vector2(640, 360), "size": Vector2(180, 100)},
-			]
-	for definition in obstacles:
-		var corps := StaticBody2D.new()
-		corps.position = definition["pos"]
-		var forme := CollisionShape2D.new()
-		var rectangle := RectangleShape2D.new()
-		rectangle.size = definition["size"]
-		forme.shape = rectangle
-		corps.add_child(forme)
-		add_child(corps)
+	# Les obstacles sont déclarés par chaque lieu pour éviter les blocs invisibles.
 	queue_redraw()
 
 
@@ -164,25 +137,7 @@ func _on_objet_ajoute(_nom: String) -> void:
 
 
 func _draw() -> void:
-	var couleur_grille := Color(0.12, 0.16, 0.35, 0.08)
-	for x in range(0, int(taille_ecran.x) + 1, 60):
-		draw_line(Vector2(x, 0), Vector2(x, taille_ecran.y), couleur_grille, 1.0)
-	for y in range(0, int(taille_ecran.y) + 1, 60):
-		draw_line(Vector2(0, y), Vector2(taille_ecran.x, y), couleur_grille, 1.0)
-
-	var obstacles: Array[Dictionary] = []
-	match nom_lieu:
-		"asteria":
-			obstacles = [{"pos": Vector2(300, 180), "size": Vector2(180, 120)}, {"pos": Vector2(980, 180), "size": Vector2(220, 120)}]
-		"foret":
-			obstacles = [{"pos": Vector2(300, 170), "size": Vector2(260, 100)}, {"pos": Vector2(900, 400), "size": Vector2(180, 160)}, {"pos": Vector2(620, 290), "size": Vector2(100, 100)}]
-		"nexus":
-			obstacles = [{"pos": Vector2(260, 300), "size": Vector2(100, 220)}, {"pos": Vector2(1020, 300), "size": Vector2(100, 220)}, {"pos": Vector2(640, 360), "size": Vector2(180, 100)}]
-	for definition in obstacles:
-		var pos: Vector2 = definition["pos"]
-		var size: Vector2 = definition["size"]
-		draw_rect(Rect2(pos - size / 2.0, size), Color("222E76").lightened(0.55))
-		draw_rect(Rect2(pos - size / 2.0, size), Color("222E76"), false, 3.0)
+	pass
 
 func _on_pieces_changees(_nombre: int) -> void:
 	_maj_hud()

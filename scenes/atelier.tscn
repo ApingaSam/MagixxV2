@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/atelier.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+
+[node name="Atelier" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1")
+nom_lieu = "atelier"
+titre = "Atelier du Runeforger"
+couleur_fond = Color(0.651, 0.541, 0.412, 1)
+taille_ecran = Vector2(1280, 720)
+dialogue_arrivee = ""
+minijeu_scene = "res://scenes/minijeux/minijeu_runeforging.tscn"
+minijeu_nom = "runeforging"
+
+[node name="Depart" type="Marker2D" parent="."]
+position = Vector2(640, 620)
+
+[node name="Joueur" parent="." instance=ExtResource("2")]
+position = Vector2(640, 620)
+
+[node name="Runeforger" parent="." instance=ExtResource("3")]
+position = Vector2(640, 360)
+nom_affiche = "Runeforger"
+dialogue_id = "runeforger"
+dialogue_apres = "runeforger_apres"
+drapeau_apres = "runeforging_reussi"
+lance_minijeu = true
+couleur = Color(0.478, 0.306, 0.671, 1)
+
+[node name="Borne" parent="." instance=ExtResource("5")]
+position = Vector2(380, 420)
+libelle = "Forgé du baton"
+
+[node name="RetourAsteria" parent="." instance=ExtResource("4")]
+position = Vector2(640, 690)
+destination = "res://scenes/lieu_1_marche.tscn"
+point_arrivee = "Depart"
+libelle = "Retour a Asteria"
+taille = Vector2(260, 70)

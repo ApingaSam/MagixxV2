@@ -1,11 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/nexus.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://scenes/objet_cache.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/objet_cache.tscn" id="5"]
 
 [node name="LieuColline" type="Node2D"]
 script = ExtResource("1")
@@ -21,9 +20,11 @@ position = Vector2(640, 540)
 
 [node name="Retour" parent="." instance=ExtResource("4")]
 position = Vector2(640, 664)
-destination = "res://scenes/carte.tscn"
-point_arrivee = "DepuisColline"
-libelle = "Retour à la carte"
+destination = "res://scenes/lieu_2_riviere.tscn"
+point_arrivee = "Depart"
+libelle = "Retour à la forêt"
+drapeau_requis = "combat_reussi"
+message_bloque = "Le gardien doit être vaincu."
 taille = Vector2(260, 90)
 
 [node name="Artefact" parent="." instance=ExtResource("3")]
@@ -32,25 +33,21 @@ nom_affiche = "Artefact"
 dialogue_id = "artefact"
 couleur = Color(0.478, 0.306, 0.671, 1)
 
-[node name="Borne" parent="." instance=ExtResource("5")]
-position = Vector2(920, 300)
-libelle = "Artefact"
-
-[node name="CacheN1" parent="." instance=ExtResource("6")]
+[node name="CacheN1" parent="." instance=ExtResource("5")]
 position = Vector2(140, 180)
 lieu = "nexus"
 identifiant = "n1"
 nom_objet = "Fragment ancien"
 pieces = 8
 
-[node name="CacheN2" parent="." instance=ExtResource("6")]
+[node name="CacheN2" parent="." instance=ExtResource("5")]
 position = Vector2(1140, 180)
 lieu = "nexus"
 identifiant = "n2"
 nom_objet = "Rune du Nexus"
 pieces = 12
 
-[node name="CacheN3" parent="." instance=ExtResource("6")]
+[node name="CacheN3" parent="." instance=ExtResource("5")]
 position = Vector2(920, 430)
 lieu = "nexus"
 identifiant = "n3"

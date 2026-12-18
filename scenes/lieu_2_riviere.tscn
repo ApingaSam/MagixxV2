@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/foret.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
@@ -21,9 +21,9 @@ position = Vector2(640, 540)
 
 [node name="Retour" parent="." instance=ExtResource("4")]
 position = Vector2(640, 664)
-destination = "res://scenes/carte.tscn"
-point_arrivee = "DepuisRiviere"
-libelle = "Retour à la carte"
+destination = "res://scenes/lieu_1_marche.tscn"
+point_arrivee = "Depart"
+libelle = "Retour à Asteria"
 taille = Vector2(260, 90)
 
 [node name="Gardien" parent="." instance=ExtResource("3")]
@@ -61,3 +61,12 @@ pieces = 5
 
 [node name="Joueur" parent="." instance=ExtResource("2")]
 position = Vector2(640, 540)
+
+[node name="EntreeNexus" parent="." instance=ExtResource("4")]
+position = Vector2(640, 80)
+destination = "res://scenes/lieu_3_colline.tscn"
+point_arrivee = "Depart"
+libelle = "Sanctuaire du Nexus"
+drapeau_requis = "sanctuaire_debloque"
+message_bloque = "Le gardien doit être vaincu avant d'atteindre le Nexus."
+taille = Vector2(180, 90)
