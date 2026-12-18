@@ -1,6 +1,6 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://d3j12indy1i7b"]
 
-[ext_resource type="Script" path="res://scripts/joueur.gd" id="1"]
+[ext_resource type="Script" uid="uid://2c0q4wdquj5" path="res://scripts/joueur.gd" id="1"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 16.0
@@ -8,19 +8,18 @@ radius = 16.0
 [sub_resource type="CircleShape2D" id="2"]
 radius = 60.0
 
-[node name="Joueur" type="CharacterBody2D"]
+[node name="Joueur" type="CharacterBody2D" unique_id=314001789]
 script = ExtResource("1")
-taille_case = 32.0
 
-[node name="Forme" type="CollisionShape2D" parent="."]
+[node name="Forme" type="CollisionShape2D" parent="." unique_id=2018339198]
 shape = SubResource("1")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=9365065]
+texture_filter = 1
 position = Vector2(0, -16)
 scale = Vector2(0.65, 0.65)
-texture_filter = 1
 
-[node name="ZoneInteraction" type="Area2D" parent="."]
+[node name="ZoneInteraction" type="Area2D" parent="." unique_id=2105527662]
 
-[node name="Forme" type="CollisionShape2D" parent="ZoneInteraction"]
+[node name="Forme" type="CollisionShape2D" parent="ZoneInteraction" unique_id=842934615]
 shape = SubResource("2")

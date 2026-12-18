@@ -7,6 +7,18 @@ const COULEURS := [
 	Color("2E86C1"),
 ]
 const SYMBOLES := ["NATURE", "FEU", "LUMIERE", "EAU"]
+const SPRITES_RUNES := [
+	"res://images/game 2/sprites/rune_nature.png",
+	"res://images/game 2/sprites/rune_feu.png",
+	"res://images/game 2/sprites/rune_lumiere.png",
+	"res://images/game 2/sprites/rune_eau.png",
+]
+const COULEURS_PANNEAU := [
+	Color("31482C"),
+	Color("63372B"),
+	Color("65552A"),
+	Color("294652"),
+]
 
 var _niveau := 1
 var _sequence: Array[int] = []
@@ -33,29 +45,65 @@ func _construire_interface() -> void:
 
 	_label = Label.new()
 	_label.text = "Niveau 1 - prépare quatre runes"
-	_label.position = Vector2(340, 40)
-	_label.custom_minimum_size = Vector2(600, 60)
+	_label.position = Vector2(220, 38)
+	_label.custom_minimum_size = Vector2(840, 68)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.add_theme_font_size_override("font_size", 30)
+	_label.add_theme_font_size_override("font_size", 32)
 	_label.add_theme_color_override("font_color", Color("222E76"))
 	couche.add_child(_label)
 
 	for i in 4:
 		var bouton := Button.new()
-		bouton.text = SYMBOLES[i]
-		bouton.position = Vector2(250 + i * 210, 260)
-		bouton.size = Vector2(180, 180)
-		bouton.add_theme_font_size_override("font_size", 24)
+		var colonne := i % 2
+		var ligne := i / 2
+		bouton.position = Vector2(390 + colonne * 300, 150 + ligne * 205)
+		bouton.size = Vector2(200, 185)
+		bouton.add_theme_stylebox_override("normal", _style_rune(i, false))
+		bouton.add_theme_stylebox_override("hover", _style_rune(i, true))
+		bouton.add_theme_stylebox_override("pressed", _style_rune(i, true))
+		bouton.add_theme_stylebox_override("disabled", _style_rune(i, false))
+		bouton.add_theme_stylebox_override("focus", _style_rune(i, true))
+		bouton.add_theme_constant_override("outline_size", 0)
+		var image := TextureRect.new()
+		image.texture = load(SPRITES_RUNES[i])
+		image.position = Vector2(40, 8)
+		image.size = Vector2(120, 120)
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bouton.add_child(image)
+		var nom_rune := Label.new()
+		nom_rune.text = SYMBOLES[i]
+		nom_rune.position = Vector2(4, 140)
+		nom_rune.size = Vector2(192, 34)
+		nom_rune.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nom_rune.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		nom_rune.add_theme_font_size_override("font_size", 18)
+		nom_rune.add_theme_color_override("font_color", Color("FFF0C2"))
+		nom_rune.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bouton.add_child(nom_rune)
 		bouton.pressed.connect(_choisir.bind(i))
 		couche.add_child(bouton)
 		_boutons.append(bouton)
 
 	_bouton_depart = Button.new()
 	_bouton_depart.text = "Commencer"
-	_bouton_depart.position = Vector2(520, 500)
+	_bouton_depart.position = Vector2(520, 590)
 	_bouton_depart.size = Vector2(240, 70)
+	_bouton_depart.add_theme_font_size_override("font_size", 22)
 	_bouton_depart.pressed.connect(_demarrer)
 	couche.add_child(_bouton_depart)
+
+
+func _style_rune(index: int, survol: bool) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = COULEURS_PANNEAU[index].lightened(0.1) if survol else COULEURS_PANNEAU[index]
+	style.border_color = Color("F4D58A") if survol else COULEURS[index].lightened(0.2)
+	style.set_border_width_all(3 if survol else 2)
+	style.set_corner_radius_all(18)
+	style.set_content_margin_all(8)
+	return style
 
 
 func _demarrer() -> void:
@@ -98,7 +146,6 @@ func _jouer_runes(index: int) -> void:
 
 func _activer_bouton(bouton: Button, rune: int) -> void:
 	var original: Color = COULEURS[rune].darkened(0.15)
-	bouton.modulate = COULEURS[rune]
 	bouton.modulate = COULEURS[rune].lightened(0.35)
 	var tween := create_tween()
 	tween.tween_property(bouton, "modulate", original, 0.32)
