@@ -12,6 +12,7 @@ extends Interactif
 @export var drapeau_apres := ""
 @export var couleur := Color("E4572E")
 @export var ouvre_boutique := false
+@export var lance_minijeu := false
 
 
 func interagir() -> void:
@@ -23,6 +24,8 @@ func interagir() -> void:
 		id = dialogue_apres
 	if id != "":
 		await Dialogue.jouer(id)
+	if lance_minijeu and not GameState.minijeu_reussi("runeforging"):
+		get_parent().lancer_minijeu()
 
 
 func _draw() -> void:

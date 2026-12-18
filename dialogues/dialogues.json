@@ -1,12 +1,29 @@
 {
-  "asteria_intro": {
-    "nom": "Entite du Nexus",
+  "cinematique_salle": {
+    "nom": "Administrateur",
     "lignes": [
-      "Bienvenue à Asteria. Ce monde est instable.",
-      "Tu dois retrouver l'artefact du Nexus pour revenir chez toi.",
-      "La guilde peut te guider. Commence auprès de la receptionniste."
+      "Tu as installe le jeu sans savoir qu'il attendait quelqu'un.",
+      "Quand tu l'as lance, ton monde s'est referme derriere toi.",
+      "Cet univers est maintenant instable. J'ai besoin de toi.",
+      "Retrouve l'artefact du Nexus. La guilde d'Asteria te guidera.",
+      "Va vers la grande place, puis cherche la receptionniste."
+    ]
+  },
+  "asteria_intro": {
+    "nom": "Le protagoniste",
+    "lignes": [
+      "Voilà donc Asteria... une ville immense à l'intérieur du jeu.",
+      "Si l'administrateur a raison, quelqu'un à la guilde devrait savoir quoi faire.",
+      "Je devrais chercher la réceptionniste près du bâtiment le plus imposant."
     ],
     "pose_drapeau": "vu_asteria"
+  },
+  "garde_route": {
+    "nom": "Garde",
+    "lignes": [
+      "Halte ! Tu ne peux pas quitter la ville sans autorisation.",
+      "Je dois d'abord comprendre ce qui se passe ici..."
+    ]
   },
   "carte_intro": {
     "nom": "Narrateur",

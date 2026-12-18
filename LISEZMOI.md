@@ -10,6 +10,8 @@ Votre travail : remplacer l'exemple par votre propre histoire, vos lieux, vos mi
 2. Dans le gestionnaire de projets : **Importer**, puis choisir le fichier `project.godot`.
 3. Lancer le jeu avec **F5**. Lancer la scène ouverte seule avec **F6**.
 
+Au lancement, l'écran titre propose « Jouer » et « Paramètres ». « Jouer » lance la cinématique dans la salle de l'administrateur, puis fait apparaître le joueur dans Asteria.
+
 Si Godot propose de convertir le projet vers une version plus récente, acceptez.
 
 ## Touches
@@ -115,6 +117,9 @@ Progression :
 
 Fonctionnalités intégrées :
 - Déplacement sur grille avec collisions.
+- Carte d'Asteria exploitable sur une grille 80 x 60 cases de 32 px.
+- Caméra centrée sur le joueur avec limites correspondant aux 2560 x 1920 px d'Asteria.
+- Place centrale, guilde, atelier, commerces, quartiers résidentiels et sortie sud.
 - Trois lieux et progression verrouillée.
 - Dialogues avec choix narratifs.
 - Cycle jour/nuit.

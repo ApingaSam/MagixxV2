@@ -6,7 +6,7 @@ extends CharacterBody2D
 
 @export var vitesse := 240.0
 @export var couleur := Color("76B729")
-@export var taille_case := 60.0
+@export var taille_case := 32.0
 
 var _destination: Vector2
 var _en_mouvement := false
