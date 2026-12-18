@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://bned531hhg567" path="res://images/cinematique/gui.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bdx70oqhk3sgf" path="res://images/03_PNJ_et_Habitants/sprite_06.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://cfi00qre62a4c" path="res://images/03_PNJ_et_Habitants/sprite_08.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://bk8w0d8s3k12p" path="res://images/03_PNJ_et_Habitants/sprite_12.png" id="8"]
 
 [node name="Guilde" type="Node2D" unique_id=621876515]
 y_sort_enabled = true
@@ -12,19 +16,44 @@ nom_lieu = "guilde"
 titre = "Guilde des aventuriers"
 couleur_fond = Color(0.604, 0.525, 0.396, 1)
 
+[node name="BackgroundGuilde" type="Sprite2D" parent="." unique_id=1972250401]
+z_index = -1
+texture_filter = 1
+position = Vector2(640, 360)
+scale = Vector2(0.952381, 0.952381)
+texture = ExtResource("5")
+metadata/_edit_lock_ = true
+
 [node name="Depart" type="Marker2D" parent="." unique_id=565337625]
-position = Vector2(640, 620)
+position = Vector2(647, 426)
 
 [node name="Joueur" parent="." unique_id=834218389 instance=ExtResource("2")]
-position = Vector2(640, 620)
-rotation = 1.1183214
+scale = Vector2(1.0031847, 1.104)
 
 [node name="Receptionniste" parent="." unique_id=48295092 instance=ExtResource("3")]
-position = Vector2(640, 360)
+position = Vector2(642, 363)
 nom_affiche = "Receptionniste"
 dialogue_id = "receptionniste"
 couleur = Color(0.894, 0.341, 0.18, 1)
 sprite_path = "res://images/03_PNJ_et_Habitants/sprite_01.png"
+
+[node name="AventurierGauche" type="Sprite2D" parent="." unique_id=1972250402]
+texture_filter = 1
+position = Vector2(310, 390)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6")
+
+[node name="AventurierDroit" type="Sprite2D" parent="." unique_id=1972250403]
+texture_filter = 1
+position = Vector2(960, 390)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7")
+
+[node name="AventurierTable" type="Sprite2D" parent="." unique_id=1972250404]
+texture_filter = 1
+position = Vector2(390, 285)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8")
 
 [node name="RetourAsteria" parent="." unique_id=142615629 instance=ExtResource("4")]
 position = Vector2(640, 690)

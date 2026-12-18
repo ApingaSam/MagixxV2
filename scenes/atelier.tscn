@@ -1,45 +1,65 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://ck4siqotgyety"]
 
-[ext_resource type="Script" path="res://scripts/atelier.gd" id="1"]
+[ext_resource type="Script" uid="uid://dqignuw1kxvrb" path="res://scripts/atelier.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://cos23aqo0fs7y" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://wn27g0uu1ur0" path="res://images/cinematique/forge.png" id="6"]
 
-[node name="Atelier" type="Node2D"]
+[node name="Atelier" type="Node2D" unique_id=1108444457]
 y_sort_enabled = true
 script = ExtResource("1")
 nom_lieu = "atelier"
 titre = "Atelier du Runeforger"
 couleur_fond = Color(0.651, 0.541, 0.412, 1)
-taille_ecran = Vector2(1280, 720)
-dialogue_arrivee = ""
 minijeu_scene = "res://scenes/minijeux/minijeu_runeforging.tscn"
 minijeu_nom = "runeforging"
 
-[node name="Depart" type="Marker2D" parent="."]
-position = Vector2(640, 620)
-
-[node name="Joueur" parent="." instance=ExtResource("2")]
-position = Vector2(640, 620)
-
-[node name="Runeforger" parent="." instance=ExtResource("3")]
+[node name="BackgroundForge" type="Sprite2D" parent="." unique_id=1638637584]
+z_index = -1
+texture_filter = 1
 position = Vector2(640, 360)
+scale = Vector2(0.952381, 0.952381)
+texture = ExtResource("6")
+metadata/_edit_lock_ = true
+
+[node name="Depart" type="Marker2D" parent="." unique_id=553162327]
+position = Vector2(640, 620)
+
+[node name="Joueur" parent="." unique_id=212701097 instance=ExtResource("2")]
+position = Vector2(640, 620)
+echelle_sprite = 0.95
+
+[node name="Runeforger" parent="." unique_id=1081133042 instance=ExtResource("3")]
+position = Vector2(690, 360)
 nom_affiche = "Runeforger"
 dialogue_id = "runeforger"
 dialogue_apres = "runeforger_apres"
 drapeau_apres = "runeforging_reussi"
-lance_minijeu = true
 couleur = Color(0.478, 0.306, 0.671, 1)
 sprite_path = "res://images/02_Le_Magicien_Guide/sprite_01.png"
+echelle_sprite = 1.0
 
-[node name="Borne" parent="." instance=ExtResource("5")]
-position = Vector2(380, 420)
-libelle = "Forgé du baton"
+[node name="Borne" parent="." unique_id=1855144533 instance=ExtResource("5")]
+position = Vector2(299, 359)
+libelle = ""
+texte_invitation = "Presse E pour jouer"
 
-[node name="RetourAsteria" parent="." instance=ExtResource("4")]
+[node name="FlecheEnclume" type="Polygon2D" parent="." unique_id=291867370]
+z_index = 5
+position = Vector2(302, 200)
+color = Color(0.15, 0.1, 0.04, 0.9)
+polygon = PackedVector2Array(-14, -4, 14, -4, 14, 28, 30, 28, 0, 62, -30, 28, -14, 28)
+
+[node name="CorpsFleche" type="Polygon2D" parent="FlecheEnclume" unique_id=1911599434]
+position = Vector2(4, -12)
+scale = Vector2(1.1, 1.3958334)
+color = Color(1, 0.78, 0.22, 1)
+polygon = PackedVector2Array(-7, 6, 8, 0, 8, 25, 20, 25, 0, 48, -20, 25, -8, 25)
+
+[node name="RetourAsteria" parent="." unique_id=1295047449 instance=ExtResource("4")]
 position = Vector2(640, 690)
 destination = "res://scenes/lieu_1_marche.tscn"
-point_arrivee = "Depart"
 libelle = "Retour a Asteria"
 taille = Vector2(260, 70)

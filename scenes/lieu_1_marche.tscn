@@ -19,7 +19,6 @@ position = Vector2(640, 520)
 
 [node name="Joueur" parent="." unique_id=1476804025 instance=ExtResource("2")]
 z_index = 1
-position = Vector2(644, 516)
 
 [node name="JoueurMysterieux" parent="." unique_id=842940279 instance=ExtResource("3")]
 z_index = 1
@@ -34,8 +33,8 @@ z_index = 1
 position = Vector2(405, 292)
 nom_affiche = "Marchand"
 couleur = Color(0.894, 0.341, 0.18, 1)
-ouvre_boutique = true
 sprite_path = "res://images/03_PNJ_et_Habitants/sprite_02.png"
+ouvre_boutique = true
 
 [node name="EntreeGuilde" parent="." unique_id=1017909422 instance=ExtResource("4")]
 position = Vector2(791, 259)

@@ -1,12 +1,13 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cos23aqo0fs7y"]
 
-[ext_resource type="Script" path="res://scripts/interactif.gd" id="1"]
+[ext_resource type="Script" uid="uid://btaqwe1a6jul1" path="res://scripts/interactif.gd" id="1"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 34.0
 
-[node name="Borne" type="Area2D"]
+[node name="Borne" type="Area2D" unique_id=595714421]
 script = ExtResource("1")
 
-[node name="Forme" type="CollisionShape2D" parent="."]
+[node name="Forme" type="CollisionShape2D" parent="." unique_id=1909249066]
 shape = SubResource("1")
+debug_color = Color(0, 0.6, 0.69803923, 0)

@@ -12,6 +12,7 @@ extends Interactif
 @export var drapeau_apres := ""
 @export var couleur := Color("E4572E")
 @export_file("*.png") var sprite_path := ""
+@export var echelle_sprite := 0.65
 @export var ouvre_boutique := false
 @export var lance_minijeu := false
 
@@ -22,7 +23,7 @@ func _ready() -> void:
 	var sprite := Sprite2D.new()
 	sprite.texture = load(sprite_path)
 	sprite.position = Vector2(0, -16)
-	sprite.scale = Vector2(0.65, 0.65)
+	sprite.scale = Vector2.ONE * echelle_sprite
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(sprite)
 	var flottement := create_tween().set_loops()

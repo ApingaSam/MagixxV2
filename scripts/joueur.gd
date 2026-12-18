@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var vitesse := 240.0
 @export var couleur := Color("76B729")
 @export var taille_case := 32.0
+@export var echelle_sprite := 0.65
 
 var _destination: Vector2
 var _en_mouvement := false
@@ -20,6 +21,7 @@ func _ready() -> void:
 	add_to_group("joueur")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_creer_animations()
+	$AnimatedSprite2D.scale = Vector2.ONE * echelle_sprite
 	_jouer_animation("idle")
 	var zone: Area2D = $ZoneInteraction
 	zone.area_entered.connect(_on_zone_area_entered)
