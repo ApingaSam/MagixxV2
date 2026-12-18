@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c3py0s12k0t1j"]
+
+[ext_resource type="Script" uid="uid://dtgv7s53b704g" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+
+[node name="Carte" type="Node2D" unique_id=753642608]
+script = ExtResource("1")
+nom_lieu = "carte"
+titre = "Asteria - Carte du monde"
+couleur_fond = Color(0.953, 0.937, 0.902, 1)
+dialogue_arrivee = "carte_intro"
+
+[node name="Depart" type="Marker2D" parent="." unique_id=955560277]
+position = Vector2(640, 600)
+
+[node name="DepuisMarche" type="Marker2D" parent="." unique_id=434097934]
+position = Vector2(260, 400)
+
+[node name="DepuisRiviere" type="Marker2D" parent="." unique_id=13856444]
+position = Vector2(640, 400)
+
+[node name="DepuisColline" type="Marker2D" parent="." unique_id=1147352212]
+position = Vector2(1020, 400)
+
+[node name="SortieMarche" parent="." unique_id=301736165 instance=ExtResource("3")]
+position = Vector2(260, 230)
+destination = "res://scenes/lieu_1_marche.tscn"
+libelle = "Asteria"
+message_bloque = "Le marché t'attend."
+taille = Vector2(220, 150)
+
+[node name="SortieRiviere" parent="." unique_id=1923655750 instance=ExtResource("3")]
+position = Vector2(640, 230)
+destination = "res://scenes/lieu_2_riviere.tscn"
+libelle = "Foret des Murmures"
+drapeau_requis = "foret_debloquee"
+message_bloque = "Le Runeforger doit d'abord fabriquer le baton."
+taille = Vector2(220, 150)
+
+[node name="SortieColline" parent="." unique_id=842533665 instance=ExtResource("3")]
+position = Vector2(1020, 230)
+destination = "res://scenes/lieu_3_colline.tscn"
+libelle = "Sanctuaire du Nexus"
+drapeau_requis = "sanctuaire_debloque"
+message_bloque = "Il faut vaincre le gardien corrompu."
+taille = Vector2(220, 150)
+
+[node name="Joueur" parent="." unique_id=1492483974 instance=ExtResource("2")]
+position = Vector2(640, 600)

@@ -91,7 +91,7 @@ func _jouer_runes(index: int) -> void:
 	var rune := _sequence[index]
 	var bouton := _boutons[rune]
 	_activer_bouton(bouton, rune)
-	await get_tree().create_timer(0.42).timeout
+	await get_tree().create_timer(1.5).timeout
 	_jouer_runes(index + 1)
 
 
