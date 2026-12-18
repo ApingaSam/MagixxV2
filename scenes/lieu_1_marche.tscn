@@ -1,58 +1,76 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://dk6ehc0nqvo3h"]
 
-[ext_resource type="Script" path="res://scripts/asteria.gd" id="1"]
+[ext_resource type="Script" uid="uid://cjfwpgwmuv47m" path="res://scripts/asteria.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://dhbcufkdlvmgy" path="res://images/village_background/background.png" id="5"]
 
-[node name="Asteria" type="Node2D"]
+[node name="Asteria" type="Node2D" unique_id=286856781]
 y_sort_enabled = true
 script = ExtResource("1")
 nom_lieu = "asteria"
 titre = "Asteria"
 couleur_fond = Color(0.474, 0.659, 0.358, 1)
-taille_ecran = Vector2(1280, 720)
 dialogue_arrivee = "asteria_intro"
 
-[node name="Depart" type="Marker2D" parent="."]
+[node name="Depart" type="Marker2D" parent="." unique_id=1157957163]
 position = Vector2(640, 520)
 
-[node name="Joueur" parent="." instance=ExtResource("2")]
-position = Vector2(640, 520)
+[node name="Joueur" parent="." unique_id=1476804025 instance=ExtResource("2")]
+z_index = 1
+position = Vector2(644, 516)
 
-[node name="JoueurMysterieux" parent="." instance=ExtResource("3")]
-position = Vector2(520, 520)
+[node name="JoueurMysterieux" parent="." unique_id=842940279 instance=ExtResource("3")]
+z_index = 1
+position = Vector2(380, 586)
 nom_affiche = "Joueur mysterieux"
 dialogue_id = "joueur_mysterieux"
-couleur = Color(0.180, 0.525, 0.671, 1)
+couleur = Color(0.18, 0.525, 0.671, 1)
+sprite_path = "res://images/03_PNJ_et_Habitants/sprite_03.png"
 
-[node name="Marchand" parent="." instance=ExtResource("3")]
-position = Vector2(900, 620)
+[node name="Marchand" parent="." unique_id=1446855069 instance=ExtResource("3")]
+z_index = 1
+position = Vector2(405, 292)
 nom_affiche = "Marchand"
+couleur = Color(0.894, 0.341, 0.18, 1)
 ouvre_boutique = true
-couleur = Color(0.894, 0.341, 0.180, 1)
+sprite_path = "res://images/03_PNJ_et_Habitants/sprite_02.png"
 
-[node name="EntreeGuilde" parent="." instance=ExtResource("4")]
-position = Vector2(240, 330)
+[node name="EntreeGuilde" parent="." unique_id=1017909422 instance=ExtResource("4")]
+position = Vector2(791, 259)
+rotation = 0.15667091
+disable_mode = 2
 destination = "res://scenes/guilde.tscn"
-point_arrivee = "Depart"
 libelle = "Guilde"
 taille = Vector2(160, 80)
 
-[node name="EntreeAtelier" parent="." instance=ExtResource("4")]
-position = Vector2(1040, 330)
+[node name="Sprite2D" type="Sprite2D" parent="EntreeGuilde" unique_id=2108941596]
+position = Vector2(-4.1985474, -0.6224518)
+
+[node name="EntreeAtelier" parent="." unique_id=1781433745 instance=ExtResource("4")]
+visible = false
+position = Vector2(944, 629)
+rotation = -0.00056186534
+disable_mode = 2
 destination = "res://scenes/atelier.tscn"
-point_arrivee = "Depart"
 libelle = "Runeforger"
 drapeau_requis = "mission_demandee"
 message_bloque = "La réceptionniste doit d'abord te donner la mission."
 taille = Vector2(160, 80)
 
-[node name="SortieForet" parent="." instance=ExtResource("4")]
-position = Vector2(640, 700)
+[node name="SortieForet" parent="." unique_id=1550816757 instance=ExtResource("4")]
+position = Vector2(1265, 359)
+rotation = 0.00013494623
 destination = "res://scenes/lieu_2_riviere.tscn"
-point_arrivee = "Depart"
 libelle = "Foret"
 drapeau_requis = "foret_debloquee"
 message_bloque = "Le baton doit d'abord être forgé."
 taille = Vector2(180, 70)
+
+[node name="BackgroundVillage" type="Sprite2D" parent="." unique_id=740612283]
+position = Vector2(640, 360)
+rotation = -0.0015859732
+scale = Vector2(0.952381, 0.952381)
+texture = ExtResource("5")
+metadata/_edit_lock_ = true

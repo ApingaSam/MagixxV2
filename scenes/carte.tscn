@@ -48,3 +48,4 @@ taille = Vector2(220, 150)
 
 [node name="Joueur" parent="." unique_id=1492483974 instance=ExtResource("2")]
 position = Vector2(640, 600)
+rotation = 3.0235329

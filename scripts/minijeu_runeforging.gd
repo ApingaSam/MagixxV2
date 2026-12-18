@@ -18,6 +18,7 @@ var _bouton_depart: Button
 
 
 func _ready() -> void:
+	super._ready()
 	RenderingServer.set_default_clear_color(Color("F3EFE6"))
 	_construire_interface()
 

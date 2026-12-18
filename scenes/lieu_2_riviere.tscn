@@ -33,6 +33,7 @@ dialogue_id = "gardien"
 dialogue_apres = "gardien_apres"
 drapeau_apres = "combat_reussi"
 couleur = Color(0.180, 0.525, 0.671, 1)
+sprite_path = "res://images/02_Le_Magicien_Guide/sprite_03.png"
 
 [node name="Borne" parent="." instance=ExtResource("5")]
 position = Vector2(920, 300)

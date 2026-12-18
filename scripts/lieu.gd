@@ -112,7 +112,7 @@ func _creer_hud() -> void:
 	_label_hud = Label.new()
 	_label_hud.position = Vector2(24, 16)
 	_label_hud.add_theme_font_size_override("font_size", 22)
-	_label_hud.add_theme_color_override("font_color", Color("222E76"))
+	_label_hud.add_theme_color_override("font_color", Color("666666"))
 	couche.add_child(_label_hud)
 	_maj_hud()
 

@@ -23,6 +23,7 @@ var _label_info: Label
 
 
 func _ready() -> void:
+	super._ready()
 	RenderingServer.set_default_clear_color(Color("F3EFE6"))
 	_label_info = Label.new()
 	_label_info.position = Vector2(24, 16)

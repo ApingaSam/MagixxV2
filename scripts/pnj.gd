@@ -11,8 +11,23 @@ extends Interactif
 @export var dialogue_apres := ""
 @export var drapeau_apres := ""
 @export var couleur := Color("E4572E")
+@export_file("*.png") var sprite_path := ""
 @export var ouvre_boutique := false
 @export var lance_minijeu := false
+
+
+func _ready() -> void:
+	if sprite_path == "":
+		return
+	var sprite := Sprite2D.new()
+	sprite.texture = load(sprite_path)
+	sprite.position = Vector2(0, -16)
+	sprite.scale = Vector2(0.65, 0.65)
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(sprite)
+	var flottement := create_tween().set_loops()
+	flottement.tween_property(sprite, "position", Vector2(0, -14), 0.55).from(Vector2(0, -16))
+	flottement.tween_property(sprite, "position", Vector2(0, -16), 0.55)
 
 
 func interagir() -> void:
@@ -29,9 +44,10 @@ func interagir() -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 22, couleur)
-	draw_arc(Vector2.ZERO, 22, 0, TAU, 32, Color("222E76"), 3.0)
-	draw_circle(Vector2(-7, -5), 3, Color("222E76"))
-	draw_circle(Vector2(7, -5), 3, Color("222E76"))
+	if sprite_path == "":
+		draw_circle(Vector2.ZERO, 22, couleur)
+		draw_arc(Vector2.ZERO, 22, 0, TAU, 32, Color("222E76"), 3.0)
+		draw_circle(Vector2(-7, -5), 3, Color("222E76"))
+		draw_circle(Vector2(7, -5), 3, Color("222E76"))
 	_dessiner_texte(nom_affiche, Vector2(0, -34))
 	_dessiner_invite()

@@ -23,6 +23,7 @@ var _label_nom: Label
 var _label_texte: Label
 var _tween: Tween
 var _choix: VBoxContainer
+var _bouton_sauter: Button
 
 
 func _ready() -> void:
@@ -54,6 +55,7 @@ func _jouer_donnees(nom: String, lignes: Array, effets: Dictionary) -> void:
 	_index = 0
 	_label_nom.text = nom
 	_label_nom.visible = nom != ""
+	_bouton_sauter.visible = true
 	_panneau.visible = true
 	_afficher_ligne()
 	await dialogue_fini
@@ -94,6 +96,7 @@ func _input(event: InputEvent) -> void:
 
 func _terminer() -> void:
 	_panneau.visible = false
+	_bouton_sauter.visible = false
 	actif = false
 	# Effets facultatifs décrits dans le fichier JSON.
 	if _effets.has("pose_drapeau"):
@@ -118,6 +121,7 @@ func _afficher_choix() -> void:
 		return
 	_label_texte.visible_ratio = 1.0
 	_choix.visible = true
+	_bouton_sauter.visible = false
 	for choix_donnees in choix:
 		if choix_donnees is not Dictionary:
 			continue
@@ -125,6 +129,17 @@ func _afficher_choix() -> void:
 		bouton.text = str(choix_donnees.get("text", "Choisir"))
 		bouton.pressed.connect(_choisir.bind(choix_donnees))
 		_choix.add_child(bouton)
+
+
+func _sauter_dialogue() -> void:
+	if not actif or _choix.visible:
+		return
+	if _effets.has("choix"):
+		# Le texte est ignoré, mais les choix narratifs restent obligatoires.
+		_afficher_choix()
+	else:
+		# Termine comme une lecture normale : les drapeaux et objets sont appliqués.
+		_terminer()
 
 
 func _choisir(choix_donnees: Dictionary) -> void:
@@ -189,9 +204,18 @@ func _construire() -> void:
 	_choix.add_theme_constant_override("separation", 6)
 	boite.add_child(_choix)
 
+	var ligne_aide := HBoxContainer.new()
+	ligne_aide.add_theme_constant_override("separation", 12)
+	boite.add_child(ligne_aide)
+
 	var aide := Label.new()
 	aide.text = "Appuyez sur E, Espace ou Entrée"
 	aide.add_theme_font_size_override("font_size", 16)
 	aide.add_theme_color_override("font_color", Color(1, 1, 1, 0.6))
-	aide.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	boite.add_child(aide)
+	aide.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ligne_aide.add_child(aide)
+
+	_bouton_sauter = Button.new()
+	_bouton_sauter.text = "Passer le dialogue"
+	_bouton_sauter.pressed.connect(_sauter_dialogue)
+	ligne_aide.add_child(_bouton_sauter)

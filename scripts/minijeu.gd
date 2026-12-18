@@ -14,12 +14,35 @@ signal fini(reussi: bool, score: int)
 @export var nom_minijeu := "minijeu"
 
 var _termine := false
+var _bouton_retour: Button
+
+
+func _ready() -> void:
+	var couche := CanvasLayer.new()
+	couche.layer = 30
+	add_child(couche)
+	_bouton_retour = Button.new()
+	_bouton_retour.text = "Quitter le mini-jeu"
+	_bouton_retour.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_bouton_retour.offset_left = -220
+	_bouton_retour.offset_top = 18
+	_bouton_retour.offset_right = -24
+	_bouton_retour.offset_bottom = 62
+	_bouton_retour.pressed.connect(_quitter)
+	couche.add_child(_bouton_retour)
+
+
+func _input(event: InputEvent) -> void:
+	if not _termine and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_quitter()
 
 
 func terminer(reussi: bool, score: int) -> void:
 	if _termine:
 		return
 	_termine = true
+	_bouton_retour.disabled = true
 	var nom := GameState.minijeu_en_cours
 	if nom == "":
 		nom = nom_minijeu
@@ -47,6 +70,13 @@ func retour() -> void:
 		Transition.aller_vers(GameState.lieu_retour)
 	else:
 		get_tree().reload_current_scene()
+
+
+func _quitter() -> void:
+	if _termine:
+		return
+	_termine = true
+	retour()
 
 
 func _afficher_resultat(reussi: bool, score: int) -> void:

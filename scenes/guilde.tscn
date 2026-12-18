@@ -1,34 +1,33 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://b61jmpve2keeq"]
 
-[ext_resource type="Script" path="res://scripts/guilde.gd" id="1"]
+[ext_resource type="Script" uid="uid://chty2wo766v3j" path="res://scripts/guilde.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 
-[node name="Guilde" type="Node2D"]
+[node name="Guilde" type="Node2D" unique_id=621876515]
 y_sort_enabled = true
 script = ExtResource("1")
 nom_lieu = "guilde"
 titre = "Guilde des aventuriers"
 couleur_fond = Color(0.604, 0.525, 0.396, 1)
-taille_ecran = Vector2(1280, 720)
-dialogue_arrivee = ""
 
-[node name="Depart" type="Marker2D" parent="."]
+[node name="Depart" type="Marker2D" parent="." unique_id=565337625]
 position = Vector2(640, 620)
 
-[node name="Joueur" parent="." instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=834218389 instance=ExtResource("2")]
 position = Vector2(640, 620)
+rotation = 1.1183214
 
-[node name="Receptionniste" parent="." instance=ExtResource("3")]
+[node name="Receptionniste" parent="." unique_id=48295092 instance=ExtResource("3")]
 position = Vector2(640, 360)
 nom_affiche = "Receptionniste"
 dialogue_id = "receptionniste"
-couleur = Color(0.894, 0.341, 0.180, 1)
+couleur = Color(0.894, 0.341, 0.18, 1)
+sprite_path = "res://images/03_PNJ_et_Habitants/sprite_01.png"
 
-[node name="RetourAsteria" parent="." instance=ExtResource("4")]
+[node name="RetourAsteria" parent="." unique_id=142615629 instance=ExtResource("4")]
 position = Vector2(640, 690)
 destination = "res://scenes/lieu_1_marche.tscn"
-point_arrivee = "Depart"
 libelle = "Retour a Asteria"
 taille = Vector2(260, 70)

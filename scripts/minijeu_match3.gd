@@ -21,6 +21,7 @@ var _label_monstre: Label
 
 
 func _ready() -> void:
+	super._ready()
 	RenderingServer.set_default_clear_color(Color("E6E1C9"))
 	_construire_interface()
 	_generer_grille()
